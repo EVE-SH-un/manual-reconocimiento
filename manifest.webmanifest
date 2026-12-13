@@ -1,0 +1,17 @@
+{
+  "name": "Manual de Reconocimiento · Unity Networks",
+  "short_name": "Reconocimiento",
+  "description": "Droides, rangos B1, naves y vehículos de Unity Networks: fichas, práctica y exámenes.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#030912",
+  "theme_color": "#030912",
+  "lang": "es",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
