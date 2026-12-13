@@ -1,5 +1,5 @@
 // Manual de Reconocimiento · caché para que funcione con mala conexión
-const V = 'un-manual-v1';
+const V = 'un-manual-v3';
 const BASE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {
@@ -19,8 +19,10 @@ self.addEventListener('fetch', (e) => {
 
   // la página: siempre lo último, y si no hay internet, lo guardado
   if (req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('index.html')) {
+    // siempre de internet y saltándose la caché del navegador: así los cambios llegan al momento
     e.respondWith(
-      fetch(req).then((r) => { const copia = r.clone(); caches.open(V).then((c) => c.put('./index.html', copia)); return r; })
+      fetch(url.href, { cache: 'reload' })
+        .then((r) => { const copia = r.clone(); caches.open(V).then((c) => c.put('./index.html', copia)); return r; })
         .catch(() => caches.match('./index.html').then((r) => r || caches.match('./')))
     );
     return;
