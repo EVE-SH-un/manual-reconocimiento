@@ -1,0 +1,31 @@
+Pega estas tres reglas nuevas en la consola de Firebase, dentro del bloque
+  match /databases/{database}/documents {  ...  }
+justo antes de "// Quien manda". Luego dale a Publicar.
+
+    // Plantillas de examen: el banco que compartís los élites
+    match /plantillas/{p} {
+      allow read:   if signed() && (isElite() || isCmd() || isAdmin());
+      allow create: if signed() && isElite() && request.resource.data.por == uid();
+      allow update, delete: if signed() && (resource.data.por == uid() || isAdmin());
+    }
+
+    // Agenda de evaluaciones del batallón
+    match /agenda/{a} {
+      allow read:   if signed();
+      allow create: if signed() && isElite()
+                    && request.resource.data.por == uid()
+                    && request.resource.data.bat == miBat();
+      allow update, delete: if signed() && (resource.data.por == uid() || isAdmin());
+    }
+
+    // Fichas de seguimiento de cada alumno (las ven élites y comandantes)
+    match /fichas/{u} {
+      allow read:   if signed() && (isElite() || isCmd() || isAdmin());
+      allow write:  if signed() && isElite() && request.resource.data.bat == miBat();
+    }
+
+    // Equivalencias de corrección: cada élite guarda las suyas
+    match /equiv/{u} {
+      allow read:  if signed() && u == uid();
+      allow write: if signed() && u == uid();
+    }
