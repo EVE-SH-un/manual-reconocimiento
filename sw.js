@@ -1,5 +1,5 @@
 // Manual de Reconocimiento · caché para que funcione con mala conexión
-const V = 'un-manual-v3';
+const V = 'un-manual-v4';
 const BASE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {
